@@ -55,7 +55,8 @@ h3{ font-weight:700; font-size:clamp(17px,1.5vw,21px); }
 .pill.sm{ padding:9px 20px; font-size:13.5px; }
 
 /* ─── sections ─── */
-section{ position:relative; padding:clamp(80px,14vh,150px) clamp(20px,7vw,110px); overflow:hidden; }
+section{ position:relative; padding:clamp(80px,14vh,150px) clamp(20px,7vw,110px); }
+.hero{ overflow:hidden; }
 .wrap{ position:relative; z-index:2; max-width:1180px; margin:0 auto; }
 .chip{ display:inline-block; border:1px solid var(--line); border-radius:100px; padding:7px 16px; font-weight:700; font-size:13px; background:var(--glass); }
 .glass{ background:var(--glass); border:1px solid var(--line); border-radius:18px; padding:clamp(20px,2.4vw,30px); box-shadow:0 12px 34px rgba(20,45,75,.07); }
@@ -116,8 +117,11 @@ section{ position:relative; padding:clamp(80px,14vh,150px) clamp(20px,7vw,110px)
 .cpd{ margin-top:1.8rem; }
 
 /* ─── platform (light) ─── */
-.platform{ background:linear-gradient(180deg,#fff, #fff6fb 55%, #fff); }
-#plat3d{ position:absolute; inset:0; z-index:1; pointer-events:none; opacity:.3; }
+.platform{ background:linear-gradient(180deg, rgba(242,252,248,0), #f2fcf8 45%, rgba(242,252,248,0)); }
+/* YIE venture accents inside this section — sky blue #15D3FC */
+.platform .tourpt .pn{ color:#15D3FC; }
+.platform em{ color:#15D3FC; }
+#plat3d{ position:absolute; inset:0; z-index:1; pointer-events:none; opacity:.35; }
 .tourgrid{ display:grid; grid-template-columns:.8fr 1.2fr; gap:clamp(26px,4vw,64px); align-items:center; margin-top:3rem; }
 .tourgrid.three{ grid-template-columns:.7fr 1.1fr 1fr; gap:clamp(22px,3vw,50px); }
 @media(max-width:900px){ .tourgrid, .tourgrid.three{ grid-template-columns:1fr; } }
@@ -162,12 +166,16 @@ footer{ padding:34px clamp(20px,7vw,110px) 44px; border-top:1px solid var(--line
 footer img{ height:64px; width:auto; }
 footer .tiny a{ color:var(--muted50); }
 
-/* ─── decorative shapes ─── */
+/* ─── decorative shapes — positioned to bleed across section boundaries ─── */
 .shape{ position:absolute; z-index:0; pointer-events:none; }
-.shape.wedge{ top:-2%; left:-4%; width:min(30vw,340px); opacity:.4; }
-.shape.circleA{ bottom:-14%; right:-8%; width:min(38vw,460px); opacity:.55; transform:scaleX(-1); }
+.shape.wedge{ top:-8%; left:-4%; width:min(30vw,340px); opacity:.4; }
+.shape.cmA{ bottom:-16%; right:-5%; width:min(28vw,360px); opacity:.09; }
+.shape.stripeQ{ bottom:-22%; left:-6%; width:min(22vw,260px); opacity:.4; }
 .shape.circleB{ top:-18%; right:-12%; width:min(34vw,420px); opacity:.35; }
-.shape.stripe{ bottom:-6%; left:-6%; width:min(26vw,300px); opacity:.5; }
+.shape.wedgeB{ bottom:-20%; left:-5%; width:min(24vw,300px); opacity:.25; transform:rotate(180deg); }
+.shape.cmB{ top:-12%; right:-7%; width:min(26vw,320px); opacity:.1; }
+.shape.stripeB{ top:-16%; right:-4%; width:min(20vw,240px); opacity:.45; transform:rotate(180deg); }
+.shape.circleA{ bottom:-14%; right:-8%; width:min(38vw,460px); opacity:.55; transform:scaleX(-1); }
 
 /* ─── reveal (only when JS + motion allowed) ─── */
 html.anim [data-reveal]{ opacity:0; transform:translateY(38px); }
@@ -213,6 +221,7 @@ html.anim [data-reveal]{ opacity:0; transform:translateY(38px); }
 <!-- ═══ 2 · THE STAKES — Pillar 4 + sourced stats from the deck ═══ -->
 <section id="stakes">
   <img class="shape wedge" src="shape-wedge.png" alt="" loading="lazy" data-parallax="14" />
+  <img class="shape cmA" src="cm-icon.png" alt="" loading="lazy" data-parallax="-8" />
   <div class="wrap">
     <div class="eyebrow" data-reveal>Why now</div>
     <h2 data-reveal>Critical Thinking</h2>
@@ -230,6 +239,7 @@ html.anim [data-reveal]{ opacity:0; transform:translateY(38px); }
 
 <!-- ═══ 2b · QUOTES BAR — student voices from the letter to HM Government ═══ -->
 <section class="quotesbar">
+  <img class="shape stripeQ" src="shape-stripe-orange.png" alt="" loading="lazy" data-parallax="10" />
   <div class="wrap">
     <div class="qhead" data-reveal>
       <h2>"AI isn't the future. We are."</h2>
@@ -252,6 +262,7 @@ html.anim [data-reveal]{ opacity:0; transform:translateY(38px); }
 <!-- ═══ 3 · WHAT CRITICAL MINDS IS — Pillar 3 + programme facts ═══ -->
 <section id="curriculum">
   <img class="shape circleB" src="shape-circle.png" alt="" loading="lazy" data-parallax="-10" />
+  <img class="shape wedgeB" src="shape-wedge.png" alt="" loading="lazy" data-parallax="8" />
   <div class="wrap">
     <div class="two">
       <div>
@@ -295,7 +306,8 @@ html.anim [data-reveal]{ opacity:0; transform:translateY(38px); }
 </section>
 
 <!-- ═══ 4 · WHAT SCHOOLS GET — 3 tiers from the deck ═══ -->
-<section id="offer" style="background:linear-gradient(180deg,#fff, #fff6fb 60%, #fff);">
+<section id="offer" style="background:linear-gradient(180deg, rgba(255,246,251,0), #fff6fb 45%, rgba(255,246,251,0));">
+  <img class="shape cmB" src="cm-icon.png" alt="" loading="lazy" data-parallax="-10" />
   <div class="wrap" style="text-align:center;">
     <div class="eyebrow" data-reveal>Tiers</div>
     <h2 data-reveal>Teacher-ready curriculum</h2>
@@ -321,7 +333,7 @@ html.anim [data-reveal]{ opacity:0; transform:translateY(38px); }
     <div class="tourgrid three">
       <div class="mapcol" data-reveal>
         <img src="uk-tour-map.png" alt="Youth Innovation Events UK tour — from Edinburgh across the UK" loading="lazy" data-parallax="8" />
-        <div class="tiny" style="margin-top:.7rem; letter-spacing:.1em; text-transform:uppercase; font-weight:700; color:var(--orange);">From Edinburgh, across the UK</div>
+        <div class="tiny" style="margin-top:.7rem; letter-spacing:.1em; text-transform:uppercase; font-weight:700; color:#15D3FC;">From Edinburgh, across the UK</div>
       </div>
       <div class="tourpts">
         <div class="tourpt" data-reveal><div class="pn">1</div><div><div class="ph">See the novel come to life</div><div class="pd">Step inside <em>The Dawn of AI</em> at a live Youth Innovation Event.</div></div></div>
@@ -341,6 +353,7 @@ html.anim [data-reveal]{ opacity:0; transform:translateY(38px); }
 <!-- ═══ 7 · SIGN-UP — 2026/2027 ═══ -->
 <section class="signup" id="signup">
   <img class="shape circleA" src="shape-circle.png" alt="" loading="lazy" data-parallax="-8" />
+  <img class="shape stripeB" src="shape-stripe-orange.png" alt="" loading="lazy" data-parallax="12" />
   <div class="wrap">
     <div class="eyebrow" data-reveal>The invitation</div>
     <h2 class="door" data-reveal>Become an OXIE Resident School</h2>
@@ -469,9 +482,10 @@ function makeRenderer(mount){
   }
   var group = new THREE.Group();
   var n = isMobile ? 240 : 480;
-  group.add(cloud(n, 3.1, 0xff0091, .055));
-  group.add(cloud(Math.round(n*.6), 3.5, 0xff5757, .045));
-  group.add(cloud(Math.round(n*.35), 2.6, 0x15263A, .035));
+  /* Youth Innovation Events brand colours — mint green #64E193 / sky blue #15D3FC (BRAND_ASSETS.md) */
+  group.add(cloud(n, 3.1, 0x64E193, .055));
+  group.add(cloud(Math.round(n*.6), 3.5, 0x15D3FC, .045));
+  group.add(cloud(Math.round(n*.35), 2.6, 0x15D3FC, .035));
   group.position.x = isMobile ? 0 : 3.4;
   scene.add(group);
 
